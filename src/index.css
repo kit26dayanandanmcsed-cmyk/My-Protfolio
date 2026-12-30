@@ -1,0 +1,280 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-obsidian: #010409;
+  --color-charcoal: #040d18;
+  --color-surface: #071626;
+  --color-accent-cyan: #22d3ee;
+  --color-accent-blue: #38bdf8;
+  --color-accent-violet: #6366f1;
+}
+
+@layer base {
+  html {
+    background-color: #010409;
+    color: #f8fafc;
+    font-family: var(--font-sans);
+    color-scheme: dark;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #010409;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #010409;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 210, 255, 0.22);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* =========================================================
+   iOS-INSPIRED LIQUID GLASS UI SYSTEM
+   ========================================================= */
+
+/* Primary Liquid Glass panel / card (GPU-accelerated, zero nested blur lag) */
+.glass-panel {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(16, 42, 67, 0.34) 42%,
+    rgba(4, 15, 28, 0.44) 100%
+  );
+  backdrop-filter: blur(18px) saturate(165%) brightness(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.17);
+  transform: translateZ(0);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.14),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.18),
+    0 20px 52px -22px rgba(0, 0, 0, 0.72);
+}
+
+.glass-panel::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    130deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(255, 255, 255, 0.03) 26%,
+    transparent 52%,
+    rgba(56, 189, 248, 0.05) 100%
+  );
+  opacity: 0.75;
+  transition: opacity 0.35s ease;
+}
+
+.glass-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hover lift + brighter edge refraction */
+.glass-panel-hover {
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    background-color 0.32s ease,
+    box-shadow 0.32s ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(125, 211, 252, 0.38);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.44),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.2),
+    inset 0 -1px 0 0 rgba(34, 211, 238, 0.32),
+    inset 0 0 36px rgba(56, 189, 248, 0.08),
+    0 26px 65px -22px rgba(14, 165, 233, 0.28),
+    0 12px 30px -14px rgba(0, 0, 0, 0.75);
+}
+
+.glass-panel-hover:hover::before {
+  opacity: 1;
+}
+
+/* Floating capsule navbar */
+.liquid-nav {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(12, 30, 50, 0.4) 100%
+  );
+  backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  -webkit-backdrop-filter: blur(22px) saturate(185%) brightness(1.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transform: translateZ(0);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.2),
+    0 16px 46px -14px rgba(0, 0, 0, 0.72),
+    0 0 0 0.5px rgba(56, 189, 248, 0.08);
+}
+
+/* Nested glass tile (no redundant nested backdrop-filter for 60fps scroll) */
+.liquid-tile {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.09) 0%,
+    rgba(8, 25, 44, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.22),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.08);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-tile:hover {
+  background: linear-gradient(
+    150deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(14, 48, 78, 0.42) 100%
+  );
+  border-color: rgba(125, 211, 252, 0.36);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    0 14px 32px -16px rgba(14, 165, 233, 0.28);
+}
+
+/* Liquid glass primary button (icy cyan luminous capsule) */
+.liquid-btn-primary {
+  background: linear-gradient(
+    180deg,
+    rgba(186, 242, 255, 0.94) 0%,
+    rgba(56, 189, 248, 0.88) 45%,
+    rgba(14, 165, 233, 0.92) 100%
+  );
+  color: #02121f;
+  border: 1px solid rgba(224, 242, 254, 0.65);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
+    inset 0 -2px 6px rgba(2, 132, 199, 0.35),
+    0 12px 34px -10px rgba(34, 211, 238, 0.55);
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), filter 0.24s ease, box-shadow 0.24s ease;
+}
+
+.liquid-btn-primary:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    inset 0 -2px 8px rgba(2, 132, 199, 0.45),
+    0 16px 42px -10px rgba(56, 189, 248, 0.78);
+}
+
+/* Liquid glass secondary button / pill */
+.liquid-btn {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(14, 34, 56, 0.38) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #f1f5f9;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 rgba(56, 189, 248, 0.14),
+    0 10px 26px -14px rgba(0, 0, 0, 0.55);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.liquid-btn:hover {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.2) 0%,
+    rgba(18, 52, 82, 0.46) 100%
+  );
+  border-color: rgba(125, 211, 252, 0.44);
+  color: #ffffff;
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.46),
+    0 14px 32px -12px rgba(56, 189, 248, 0.3);
+}
+
+/* Liquid glass input field (no redundant nested blur inside form card) */
+.liquid-input {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 12, 24, 0.52) 0%,
+    rgba(10, 28, 48, 0.4) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.35),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.liquid-input:focus {
+  outline: none;
+  border-color: rgba(103, 232, 249, 0.58);
+  background: linear-gradient(
+    180deg,
+    rgba(6, 20, 38, 0.58) 0%,
+    rgba(12, 38, 64, 0.46) 100%
+  );
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.28),
+    0 0 0 3px rgba(56, 189, 248, 0.16);
+}
+
+/* Liquid glass badge / chip (lightweight specular surface, no nested blur) */
+.liquid-chip {
+  background: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(14, 42, 68, 0.34) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26);
+}
+
+/* Subtle animated cursor blink */
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+.animate-cursor {
+  animation: blink 1s step-end infinite;
+}
+
+/* Subtle text readability lift over bright glowing rain */
+.glass-text-shadow {
+  text-shadow: 0 2px 18px rgba(0, 6, 16, 0.65);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-cursor {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
